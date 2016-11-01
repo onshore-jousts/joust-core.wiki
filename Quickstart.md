@@ -31,4 +31,16 @@ public void ReturnFortyAddingTenAndThirty()
 ```
 Ensure your test works and add more until you feel comfortable
 
+### Submitting Your Solution
+Finally, commit your changes and push them back to your own branch.
 
+Command line instructions below. You can also use the Git tools built into VS Code.
+```bash
+git add .
+git commit -m "added my tests"
+git push origin master
+```
+
+After the changes are pushed, go to your repository on GitHub, click "Pull Request", and follow the steps to create your pull request.
+
+Once opened, others can comment on, vote on, and ask questions about your pull request.
