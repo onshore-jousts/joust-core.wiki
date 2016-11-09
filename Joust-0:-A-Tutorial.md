@@ -56,7 +56,10 @@ In pseudocode, we might come up with something like:
     return false
 ```
 
-So, with that pseudocode in mind, let's lay out the structure of our method inside `src/DotNetCore.Joust/LinkTester.cs`:
+So, with that pseudocode in mind, let's lay out the structure of our method inside `src/DotNetCore.Joust/LinkTester.cs`. 
+
+>You're going to get a bunch of red squigglies in this step because we haven't defined and implemented the private methods I'm referencing here (`IsValidFormat`, etc.). I often recommend writing out a method as if the supporting methods already existed - it helps you (or at least, me) think about what you're trying to express without having to run down every single implementation detail. Kind of a compromise between pseudocode and finished product.
+
 ```csharp
     public bool IsLinkValid(string url)
     {
@@ -81,13 +84,13 @@ So, with that pseudocode in mind, let's lay out the structure of our method insi
 ```
 
 ### Writing `IsValidFormat`
-Great! Now let's start writing those private methods that we defined. First, let's write `IsValidFormat`. `IsValidFormat` needs to take a url and return true if it's a properly formatted hypertext link. From some quick research, we could probably use a [built in class](https://docs.microsoft.com/en-us/dotnet/core/api/system.uri#System_Uri_TryCreate_System_String_System_UriKind_System_Uri__), but, since this is a tutorial, we're going to write a simplistic validator using regular expressions (Regular Expressions are extremely powerful tools for validating and searching text, you can learn more about them [here](https://regexone.com/)).
+Great! Now let's start writing those private methods that we referenced. First, let's write `IsValidFormat`. `IsValidFormat` needs to take a url and return true if it's a properly formatted hypertext link. From some quick research, we could probably use a [built in class](https://docs.microsoft.com/en-us/dotnet/core/api/system.uri#System_Uri_TryCreate_System_String_System_UriKind_System_Uri__), but, since this is a tutorial, we're going to write a simplistic validator using regular expressions (Regular Expressions are extremely powerful tools for validating and searching text, you can learn more about them [here](https://regexone.com/)).
 
 Any time I write a regex, I open up [regexpal.com's RegexTester](http://www.regexpal.com/). Give it some text and a regex, and it will handily highlight all the regex matches in your text. After a bit of tweaking, I came up with: `/^http(s?)://(.*?\.)?[a-z0-9]+\.[a-z]{2,10}$/i`
 
-> While this is close enough for our purpose, you should use a library or a regex reference for any real world work.
+> While this is close enough for our purpose, you should use a library or a regex reference for any real world work. When you finish the tutorial, go back and give it a try on your own!
 
-Let's go ahead and implement:
+Let's implement:
 ```csharp
 private bool IsValidFormat(string url)
 {
