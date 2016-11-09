@@ -19,7 +19,7 @@ This document will walk you through the process of setting up your environment, 
 ![](https://github.com/onshore-jousts/joust-core/wiki/finding_directory.PNG)
 
 ### Editing a Joust
-1. Open `src/DotNetCore.Joust/Program.cs` in VS Code. You may get a recommendation to install ms-vscode.csharp - install and enable it.
+1. Open `src/DotNetCore.Joust/Program.cs` in VS Code. You may get a recommendation to install ms-vscode.csharp - install and enable it. You may also get a request to restore missing packages, go ahead and do so.
 ![](https://github.com/onshore-jousts/joust-core/wiki/vsc_extension.PNG)
 2. You can see that Program.cs implements the IJoust interface which defines the behavior required by the Joust. The test cases will rely on IJoust.
 3. Open `test/DotNetCore.Test/Joust_AddShould.cs`. Inside, you'll see a test case. Note that the test class name begins to describe the system under test Joust, as in IJoust, and the name of the tested method, Add. Setup, instantiating the system under test, is done in the class's constructor. The method `ReturnFourAddingTwoAndTwo` performs a basic test to ensure that, given the factors 2 and 2, the system returns 4.
