@@ -157,7 +157,7 @@ Finally, we need a method to examine the response data we received and determine
 ```
 
 ### Revisiting Our Catch Block
-At last, we need to make a more intelligent decision about how we handle our errors. We can see from the [`HttpClient` class documentation for GetAsync](https://docs.microsoft.com/en-us/dotnet/core/api/system.net.http.httpclient#System_Net_Http_HttpClient_GetAsync_System_String_) that it throws a couple types of exceptions. The `ArgumentNullException` should never occur, as we've already validated our url. However, `HttpRequestException` might be valid depending on the reason. 
+At last, we need to (well... actually just "should") make a more intelligent decision about how we handle our errors. We can see from the [`HttpClient` class documentation for GetAsync](https://docs.microsoft.com/en-us/dotnet/core/api/system.net.http.httpclient#System_Net_Http_HttpClient_GetAsync_System_String_) that it throws a couple types of exceptions. The `ArgumentNullException` should never occur, as we've already validated our url. However, `HttpRequestException` might be valid depending on the reason. 
 
 If you're feeling ambitious, you could design error handling that would allow for a limited number of retries in cases of timeout or similar. For our purposes, we're going to return false if it fails on an `HttpRequestException` and throw anything else.
 
