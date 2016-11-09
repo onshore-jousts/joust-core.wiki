@@ -109,13 +109,16 @@ Let's implement:
 ```csharp
 private HttpResponseMessage MakeRequest(string url)
 {
-    try 
+    using(var client = new HttpClient())
     {
-        return client.GetAsync(url).Result;
-    }
-    catch(AggregateException e)
-    {
-        throw e.InnerException;
+        try 
+        {
+            return client.GetAsync(url).Result;
+        }
+        catch(AggregateException e)
+        {
+            throw e.InnerException;
+        }
     }
 }
 ```
