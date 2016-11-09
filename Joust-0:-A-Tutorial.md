@@ -12,14 +12,12 @@ Let's review the requirements from the README.md file for [Joust 0](https://gith
 > 
 > and false in any other scenario.
 
-Quickly, we know we'll need the ability to validate a URL and make HTTP requests. Luckily, the [`HttpClient`](https://docs.microsoft.com/en-us/dotnet/core/api/system.net.http.httpclient) class, part of the .NET standard libraries, has this functionality.
-
 Let's go ahead and start writing our implementation.
 
 ### Writing the Class
 First, create a new file, `LinkTester.cs` inside `src/DotNetCore.Joust`, and have it implement `IJoust`.
 
-```c-sharp
+```csharp
 using System;
 
 namespace DotNetCore.Joust
@@ -35,7 +33,7 @@ namespace DotNetCore.Joust
 ```
 
 Now that we have our implementation class defined, let's update our tests to reflect that. Open `test/DotNetCore.Tests/Joust_IsLinkValidShould.cs` and update the constructor:
-```c-sharp
+```csharp
 public Joust_IsLinkValidShould()
 {
     solution = new LinkTester();
@@ -48,7 +46,7 @@ public Joust_IsLinkValidShould()
 Now that we have a testable solution, let's start reasoning out how we'll actually implement our algorithm. We know that we'll need to validate the URL, make a request, and, if it succeeds, determine if the request was successful.
 
 In pseudocode, we might come up with something like:
-```
+```python
     if link is not valid:
       return false
     try making a request
@@ -59,7 +57,7 @@ In pseudocode, we might come up with something like:
 ```
 
 So, with that pseudocode in mind, let's lay out the structure of our method inside `src/DotNetCore.Joust/LinkTester.cs`:
-```c-sharp
+```csharp
     public bool IsLinkValid(string url)
     {
         if(!IsValidFormat(url))
@@ -80,4 +78,70 @@ So, with that pseudocode in mind, let's lay out the structure of our method insi
         }
         return false;
     }
+```
+
+### Writing `IsValidFormat`
+Great! Now let's start writing those private methods that we defined. First, let's write `IsValidFormat`. `IsValidFormat` needs to take a url and return true if it's a properly formatted hypertext link. From some quick research, we could probably use a [built in class](https://docs.microsoft.com/en-us/dotnet/core/api/system.uri#System_Uri_TryCreate_System_String_System_UriKind_System_Uri__), but, since this is a tutorial, we're going to write a simplistic validator using regular expressions (Regular Expressions are extremely powerful tools for validating and searching text, you can learn more about them [here](https://regexone.com/)).
+
+Any time I write a regex, I open up [regexpal.com's RegexTester](http://www.regexpal.com/). Give it some text and a regex, and it will handily highlight all the regex matches in your text. After a bit of tweaking, I came up with: `/^http(s?)://(.*?\.)?[a-z0-9]+\.[a-z]{2,10}$/i`
+
+> While this is close enough for our purpose, you should use a library or a regex reference for any real world work.
+
+Let's go ahead and implement:
+```csharp
+private bool IsValidFormat(string url)
+{
+    return Regex.IsMatch(url, @"^http(s?)://(.*?\.)?[a-z0-9]+\.[a-z]{2,10}$", 
+        RegexOptions.IgnoreCase);
+}
+```
+
+Make sure you add `using System.Text.RegularExpressions;` to your class!
+
+> In case you're wondering about my syntax here, the `i` flag from the original regex translates into the `RegexOption.IgnoreCase` which allows us to be case insensitive when evaluating a URL for formatting. The `@` symbol allows me to freely use backslash (\\) as an escape character within my Regex without having to escape it multiple times.
+
+### Writing `MakeRequest`
+The purpose of the `MakeRequest(string url)` method is to encapsulate the actual request out to the web and return the response.
+
+Luckily, the [`HttpClient`](https://docs.microsoft.com/en-us/dotnet/core/api/system.net.http.httpclient) class, part of the .NET standard libraries, has the functionality we need to handle that task. We can import it with: `using System.Net.Http;`.
+
+Let's implement:
+```csharp
+private HttpResponseMessage MakeRequest(string url)
+{
+    using(var client = new HttpClient())
+    {
+        return client.GetAsync(url).Result;
+    }
+}
+```
+
+Note that we used the `using` statement to automatically dispose of our `HttpClient` once the request was complete to ensure that we are releasing resources appropriately.
+
+> We overrode the asynchronous nature of `HttpClient.GetAsync` here by immediately demanding the result for the sake of simplicity. I don't recommend this in practice.
+
+### Writing `IsSuccess`
+Finally, we need a method to examine the response data we received and determine whether or not the request was successful. [All success codes are in the format 2XX](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes), so we could check for that. However, the `HttpResponseMessage` class returned by our client above actually contains a shortcut property: `IsSuccessStatusCode`. Knowing this, we can just eliminate the method and slightly refactor our `IsLinkValid` method.
+
+```csharp
+        public bool IsLinkValid(string url)
+        {
+            if(!IsValidFormat(url))
+            {
+                return false;
+            }
+            try
+            {
+                var response = MakeRequest(url);
+                if(response.IsSuccessStatusCode)
+                {
+                    return true;
+                }
+            }
+            catch(Exception e)
+            {
+                // we'll leave this blank for now
+            }
+            return false;
+        }
 ```
