@@ -91,7 +91,7 @@ Let's go ahead and implement:
 ```csharp
 private bool IsValidFormat(string url)
 {
-    return Regex.IsMatch(url, @"^http(s?)://(.*?\.)?[a-z0-9]+\.[a-z]{2,10}$", 
+    return url != null && Regex.IsMatch(url, @"^http(s?)://(.*?\.)?[a-z0-9]+\.[a-z]{2,10}$", 
         RegexOptions.IgnoreCase);
 }
 ```
@@ -109,14 +109,18 @@ Let's implement:
 ```csharp
 private HttpResponseMessage MakeRequest(string url)
 {
-    using(var client = new HttpClient())
+    try 
     {
         return client.GetAsync(url).Result;
+    }
+    catch(AggregateException e)
+    {
+        throw e.InnerException;
     }
 }
 ```
 
-Note that we used the `using` statement to automatically dispose of our `HttpClient` once the request was complete to ensure that we are releasing resources appropriately.
+Note that we used the `using` statement to automatically dispose of our `HttpClient` once the request was complete to ensure that we are releasing resources appropriately. We also unwrapped the AggregateException that the asynchronous `GetAsync` method would throw if it ran into an error - we'll need the type of this inner exception to determine what to do in our calling code.
 
 > We overrode the asynchronous nature of `HttpClient.GetAsync` here by immediately demanding the result for the sake of simplicity. I don't recommend this in practice.
 
@@ -145,3 +149,31 @@ Finally, we need a method to examine the response data we received and determine
             return false;
         }
 ```
+
+### Revisiting Our Catch Block
+At last, we need to make a more intelligent decision about how we handle our errors. We can see from the [`HttpClient` class documentation for GetAsync](https://docs.microsoft.com/en-us/dotnet/core/api/system.net.http.httpclient#System_Net_Http_HttpClient_GetAsync_System_String_) that it throws a couple types of exceptions. The `ArgumentNullException` should never occur, as we've already validated our url. However, `HttpRequestException` might be valid depending on the reason. 
+
+If you're feeling ambitious, you could design error handling that would allow for a limited number of retries in cases of timeout or similar. For our purposes, we're going to return false if it fails on an `HttpRequestException` and throw anything else.
+
+```csharp
+        public bool IsLinkValid(string url)
+        {
+            if(!IsValidFormat(url))
+            {
+                return false;
+            }
+            try
+            {
+                var response = MakeRequest(url);
+                if(response.IsSuccessStatusCode)
+                {
+                    return true;
+                }
+            }
+            catch(HttpRequestException) { }
+            return false;
+        }
+```
+
+### Wrapping Up
+Go back to run your tests. Once they're all passing, submit your solution (the Quickstart will walk you through submitting a new pull request).
