@@ -43,7 +43,7 @@ public Joust_IsLinkValidShould()
 > If you'd like, you should now be able to run the test, and it should fail after encountering the NotImplementedException.
 
 ### Structuring the Public Method
-Now that we have a testable solution, let's start reasoning out how we'll actually implement our algorithm. We know that we'll need to validate the URL, make a request, and, if it succeeds, determine if the request was successful.
+Now that we have a testable solution, let's start reasoning out how we'll actually implement our algorithm. We know that we'll need to validate the URL, make a request, and, if it manages to contact a server, determine if the request was successful.
 
 In pseudocode, we might come up with something like:
 ```python
