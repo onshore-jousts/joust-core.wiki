@@ -2,8 +2,9 @@
 This document will walk you through the process of setting up your environment, forking a joust, running tests to verify that your solution operates correctly, and, finally, submitting your solution.
 
 ### Setup
-1. Install [Visual Studio Code](http://code.visualstudio.com/). Note, this is not the same as Visual Studio. Using Visual Studio may require additional steps.
-  * We will be using VS Code as our development environment. Feel free to use whatever editor or IDE you'd like, but make sure your solution works and tests correctly using the provided resources and VS Code
+1. Install [Visual Studio Code](http://code.visualstudio.com/). Note, this is not the same as Visual Studio.
+  * We will be using VS Code as our primary development environment. If you want to use Visual Studio instead, you can get it working relatively easily by using `File > Open > Project/Solution...` and selecting the `project.json` file under the test directory, e.g., `/test/DotNetCore.Test/project.json`. It should pull in the appropriate references by itself.
+  * Beyond the MS family, feel free to use whatever editor or IDE you'd like, but make sure your solution works and tests correctly using the provided resources and VS Code
 2. Install the required frameworks, compilers, runtimes, and/or tools required
   * For the purposes of this documentation, we will prefer [C# and DotNet Core](https://www.microsoft.com/net/core)
 3. Install [git](https://git-scm.com/)
