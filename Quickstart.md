@@ -1,6 +1,8 @@
 # Onshore Jousts Quickstart
 This document will walk you through the process of setting up your environment, forking a joust, running tests to verify that your solution operates correctly, and, finally, submitting your solution.
 
+![][forking.png]
+
 ### Setup
 1. Install [Visual Studio Code](http://code.visualstudio.com/). Note, this is not the same as Visual Studio. Using Visual Studio may require additional steps.
   * We will be using VS Code as our development environment. Feel free to use whatever editor or IDE you'd like, but make sure your solution works and tests correctly using the provided resources and VS Code
