@@ -24,7 +24,7 @@ namespace DotNetCore.Joust
 {
     public class LinkTester : IJoust
     {
-        bool IsLinkValid(string url)
+        public bool IsLinkValid(string url)
         {
             throw new NotImplementedException();
         }
