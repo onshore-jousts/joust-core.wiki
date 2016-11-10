@@ -185,3 +185,5 @@ If you're feeling ambitious, you could design error handling that would allow fo
 Go back to run your tests. Once they're all passing, submit your solution (the Quickstart will walk you through submitting a new pull request).
 
 A complete set of all code from this project can be found here: https://github.com/nixondanielj/joust-0
+
+> You'll notice we more or less ignored the requirement for redirects from the original specs. `HttpClient` transparently follows redirects by default. For a bit of a challenge, feel free to disable redirect following and write your own mechanism!
