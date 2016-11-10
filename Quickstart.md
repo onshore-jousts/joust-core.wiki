@@ -51,3 +51,5 @@ git push origin master
 After the changes are pushed, go to your repository on GitHub, click "Pull Request", and follow the steps to create your pull request.
 ![](https://github.com/onshore-jousts/joust-core/wiki/add_pull_request.PNG)
 Once opened, others can comment on, vote on, and ask questions about your pull request.
+
+> Check out [the tutorial](https://github.com/onshore-jousts/joust-core/wiki/Joust-0:-A-Tutorial) to complete a sample joust
