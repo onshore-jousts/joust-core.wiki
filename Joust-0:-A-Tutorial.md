@@ -170,11 +170,8 @@ If you're feeling ambitious, you could design error handling that would allow fo
             }
             try
             {
-                var response = MakeRequest(url);
-                if(response.IsSuccessStatusCode)
-                {
-                    return true;
-                }
+                // just a small refactoring...
+                return MakeRequest(url).IsSuccessStatusCode;
             }
             catch(HttpRequestException) { }
             return false;
