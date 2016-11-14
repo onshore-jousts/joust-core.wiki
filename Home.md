@@ -5,7 +5,7 @@ The wiki is subdivided into two primary methods of engagement with Jousts, parti
 ### Participation
  * [QuickStart](https://github.com/onshore-jousts/joust-core/wiki/Quickstart)
  * [Your First Joust: A Tutorial](https://github.com/onshore-jousts/joust-core/wiki/Joust-0:-A-Tutorial)
- * The Rules of Engagement (coming soon!)
+ * [The Rules of Engagement](https://github.com/onshore-jousts/joust-core/wiki/Rules-of-Engagement)
  * Scoring Points (coming soon!)
  * [Getting Help](https://github.com/onshore-jousts/joust-core/wiki/Getting-Help)
 
