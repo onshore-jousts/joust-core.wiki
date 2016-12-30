@@ -12,7 +12,7 @@ This document will walk you through the process of setting up your environment, 
 
 ### Forking and Cloning a Joust
 1. Log into GitHub (if you haven't already)
-2. Go to https://github.com/onshore-digital/onshore-jousts
+2. Go to https://github.com/onshore-jousts/joust-core
 3. [Fork and clone the Onshore Jousts repository](https://help.github.com/articles/fork-a-repo/) - note, you can stop before "Step 3: Configure Git to sync your fork with the original Spoon-Knife repository"
 ![](https://github.com/onshore-jousts/joust-core/wiki/forking.PNG)
 ![](https://github.com/onshore-jousts/joust-core/wiki/cloning.PNG)
